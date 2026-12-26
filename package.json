@@ -1,0 +1,12 @@
+{
+  "name": "campus-triage",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": "22.x" },
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "train": "node scripts/train.mjs",
+    "test": "node --test --experimental-test-isolation=none"
+  }
+}

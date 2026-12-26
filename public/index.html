@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5ef">
+  <meta name="description" content="คัดแยกเรื่องแจ้งปัญหาในมหาวิทยาลัยและแนะนำหน่วยงานที่รับผิดชอบ">
+  <title>Campus Desk · ผู้ช่วยคัดแยกเรื่องแจ้ง</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" type="module"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="top-inner">
+      <a class="brand" href="/"><span class="mark" aria-hidden="true">▦</span>Campus<span>Desk</span></a>
+      <nav aria-label="เมนูหลัก">
+        <a href="#workspace">วิเคราะห์เรื่องแจ้ง</a>
+        <a href="#history">ประวัติ</a>
+      </nav>
+      <span class="course">DIT323</span>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero" aria-labelledby="heading">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> CAMPUS SUPPORT</p>
+        <h1 id="heading">เรื่องนี้แจ้ง<span>ที่ไหน?</span></h1>
+        <p>เล่าปัญหาที่พบในมหาวิทยาลัย แล้วให้ AI ช่วยจัดหมวดหมู่<br class="desktop">และแนะนำหน่วยงานที่ควรติดต่อ</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-card art-back"></div>
+        <div class="art-card art-front"><i></i><i></i><i></i></div>
+        <span class="art-star">✦</span>
+        <span class="art-dot"></span>
+      </div>
+    </section>
+
+    <div class="workspace" id="workspace" tabindex="-1" role="region" aria-labelledby="compose-heading">
+      <section class="panel compose" aria-labelledby="compose-heading">
+        <div class="panel-title">
+          <span class="panel-icon" aria-hidden="true">≡</span>
+          <div><h2 id="compose-heading">รายละเอียดปัญหา</h2><p>บอกว่าเกิดอะไรขึ้นและพบที่ไหน</p></div>
+        </div>
+        <form id="report">
+          <label for="message">ข้อความแจ้งปัญหา</label>
+          <div class="field">
+            <textarea id="message" name="message" minlength="10" maxlength="500" required placeholder="เช่น แอร์ห้องเรียน 402 เปิดแล้วมีแต่ลม ไม่เย็นเลย"></textarea>
+            <output id="counter" for="message">0 / 500</output>
+          </div>
+          <div class="examples" aria-label="ข้อความตัวอย่าง">
+            <span>ลองตัวอย่าง</span>
+            <button type="button" data-example="แอร์ห้องเรียน 402 เปิดแล้วมีแต่ลม ไม่เย็นเลย">แอร์ไม่เย็น</button>
+            <button type="button" data-example="ที่ห้องสมุดเชื่อมต่อ Wi-Fi ได้ แต่เปิดเว็บไม่ได้เลย">Wi-Fi ใช้ไม่ได้</button>
+            <button type="button" data-example="ถังขยะข้างโรงอาหารเต็ม มีเศษอาหารตกอยู่รอบถัง">ขยะล้นถัง</button>
+          </div>
+          <div class="form-actions">
+            <button class="primary" id="submit" type="submit"><span aria-hidden="true">✦</span> วิเคราะห์ด้วย AI</button>
+            <button class="quiet" id="reset" type="button">ล้างข้อความ</button>
+          </div>
+          <p class="error" id="error" role="alert" hidden></p>
+        </form>
+      </section>
+
+      <section class="panel results" aria-labelledby="result-heading" aria-live="polite" id="result-panel">
+        <div class="panel-title">
+          <span class="panel-icon result-icon" aria-hidden="true">✦</span>
+          <div><h2 id="result-heading">ผลการวิเคราะห์</h2><p>หมวดหมู่และหน่วยงานที่แนะนำ</p></div>
+        </div>
+        <div id="result">
+          <div class="empty"><span aria-hidden="true">✧</span><strong>รอวิเคราะห์ข้อความ</strong><p>กรอกรายละเอียด แล้วกดวิเคราะห์ด้วย AI</p></div>
+        </div>
+      </section>
+    </div>
+
+    <section class="panel history" id="history" tabindex="-1" aria-labelledby="history-heading">
+      <div class="history-header">
+        <div class="panel-title">
+          <span class="panel-icon history-icon" aria-hidden="true">◷</span>
+          <div><h2 id="history-heading">ประวัติการวิเคราะห์</h2><p>บันทึก 10 รายการล่าสุดในเบราว์เซอร์นี้</p></div>
+        </div>
+        <button class="quiet" type="button" id="clear-history" hidden>ล้างประวัติ</button>
+      </div>
+      <p id="history-empty">ยังไม่มีประวัติการวิเคราะห์</p>
+      <ul id="history-list" hidden></ul>
+    </section>
+    <footer><span>Campus Desk</span><span>โปรเจกต์ DIT323 · AI as a Service</span></footer>
+  </main>
+</body>
+</html>
